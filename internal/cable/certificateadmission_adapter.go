@@ -7,7 +7,7 @@ func ClassifyCertificateAdmission(present bool) string {
 	if err == nil {
 		return "ok"
 	}
-	if err.Error() == ErrCertificateAdmissionMissing.Error() {
+	if errors.Is(err, ErrCertificateAdmissionMissing) {
 		return "retest_required"
 	}
 	return "internal_error"

@@ -11,5 +11,8 @@ func LoadCertificateAdmission(present bool) error {
 	if present {
 		return nil
 	}
-	return fmt.Errorf("load certificateadmission: %v", ErrCertificateAdmissionMissing)
+	if !present {
+		return fmt.Errorf("load certificateadmission: %w", ErrCertificateAdmissionMissing)
+	}
+	return nil
 }
